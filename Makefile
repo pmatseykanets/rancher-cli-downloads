@@ -62,5 +62,6 @@ resume: ## turn the snapshot workflow back on and start one run now
 snapshot: ## start one snapshot run now
 	gh workflow run snapshot.yaml
 
-report: ## print downloads per period of data/downloads.jsonl (BY=day|week|month, EXCLUDE=<file>)
+report: ## pull the newest snapshots, then print downloads per period of data/downloads.jsonl (BY=day|week|month, EXCLUDE=<file>)
+	git pull --ff-only
 	@python3 report.py --by $(BY) $(if $(EXCLUDE),--exclude $(EXCLUDE)) data/downloads.jsonl

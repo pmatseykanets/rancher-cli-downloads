@@ -77,7 +77,7 @@ jq; the `status`, `resume` and `snapshot` targets also need
 | `make status` | show whether the `snapshot` and `ci` workflows are on and list the last 5 snapshot runs; fails when GitHub turned the snapshot schedule off |
 | `make resume` | turn the snapshot workflow back on and start one run now |
 | `make snapshot` | start one snapshot run now |
-| `make report` | print downloads per period of `data/downloads.jsonl` (run `git pull` first for the newest data); `BY=day\|week\|month` and `EXCLUDE=<file>` pass through |
+| `make report` | run `git pull --ff-only` for the newest snapshots, then print downloads per period of `data/downloads.jsonl`; `BY=day\|week\|month` and `EXCLUDE=<file>` pass through |
 | `make help` | list the targets |
 
 The linters run at the versions pinned in the `Makefile`, through `uvx` or
